@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Q6 — Студенти з тими ж дисциплінами{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-search"></i> Q6 — Студенти з точно такими ж дисциплінами, як студент X</h3>
+  <div>
+    <a href="{{ url_for('queries') }}" class="btn btn-outline-secondary">← Запити</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-dark ms-2"><i class="bi bi-house"></i> Меню</a>
+  </div>
+</div>
+<div class="alert alert-warning">
+  <i class="bi bi-info-circle"></i>
+  <strong>Множинне порівняння (реляційне ділення).</strong>
+  Знаходить усіх студентів, чиї групи мають у навчальному плані рівно ті самі дисципліни (ні більше, ні менше),
+  що й група обраного студента. Використовує подвійний <code>EXCEPT</code>.
+</div>
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form method="get" class="row g-3 align-items-end">
+      <div class="col-md-5">
+        <label class="form-label">Студент (X)</label>
+        <select name="x" class="form-select">
+          <option value="">— Оберіть студента —</option>
+          {% for s in st_list %}
+          <option value="{{ s['паспорт'] }}" {{ 'selected' if x==s['паспорт'] }}>
+            {{ s['ПІБ'] }} ({{ s['паспорт'] }})
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-success"><i class="bi bi-search"></i> Виконати</button>
+      </div>
+    </form>
+    <details class="mt-3">
+      <summary class="text-muted small">Показати SQL</summary>
+      <pre class="bg-light p-2 mt-1 small rounded">SELECT о2."ПІБ", с2."паспорт", с2."шифр_групи"
+FROM "Студент" с2 JOIN "Особа" о2 ON о2."паспорт"=с2."паспорт"
+WHERE с2."паспорт" &lt;&gt; X
+  AND NOT EXISTS (
+      SELECT в."код_предмету" FROM "Входить" в
+      WHERE в."шифр_групи" = (SELECT "шифр_групи" FROM "Студент" WHERE "паспорт"=X)
+      EXCEPT
+      SELECT в2."код_предмету" FROM "Входить" в2 WHERE в2."шифр_групи"=с2."шифр_групи"
+  )
+  AND NOT EXISTS (
+      SELECT в3."код_предмету" FROM "Входить" в3 WHERE в3."шифр_групи"=с2."шифр_групи"
+      EXCEPT
+      SELECT в4."код_предмету" FROM "Входить" в4
+      WHERE в4."шифр_групи" = (SELECT "шифр_групи" FROM "Студент" WHERE "паспорт"=X)
+  )</pre>
+    </details>
+  </div>
+</div>
+{% if rows is not none %}
+  <div class="card shadow-sm">
+    <div class="card-header">Результат: {{ rows|length }} студентів</div>
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead><tr><th>ПІБ</th><th>Паспорт</th><th>Група</th></tr></thead>
+        <tbody>
+          {% for r in rows %}
+          <tr>
+            <td>{{ r['ПІБ'] }}</td>
+            <td><code>{{ r['паспорт'] }}</code></td>
+            <td>{{ r['шифр_групи'] or '—' }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="3" class="text-center text-muted">Немає результатів</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

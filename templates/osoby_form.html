@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Редагування' if row else 'Нова особа' }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <i class="bi bi-person-badge"></i>
+        {{ 'Редагування особи' if row else 'Нова особа' }}
+      </div>
+      <div class="card-body">
+        <form method="post">
+          {% if not row %}
+          <div class="mb-3">
+            <label class="form-label">Паспорт <span class="text-danger">*</span></label>
+            <input name="паспорт" class="form-control" required maxlength="20">
+          </div>
+          {% else %}
+          <div class="mb-3">
+            <label class="form-label">Паспорт</label>
+            <input class="form-control" value="{{ row['паспорт'] }}" disabled>
+          </div>
+          {% endif %}
+          <div class="mb-3">
+            <label class="form-label">ПІБ <span class="text-danger">*</span></label>
+            <input name="ПІБ" class="form-control" required maxlength="100"
+                   value="{{ row['ПІБ'] if row else '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Дата народження</label>
+            <input name="дата_народження" type="date" class="form-control"
+                   value="{{ row['дата_народження'] if row and row['дата_народження'] else '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input name="email" type="email" class="form-control" maxlength="100"
+                   value="{{ row['email'] if row and row['email'] else '' }}">
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success"><i class="bi bi-check-lg"></i> Зберегти</button>
+            <a href="{{ url_for('osoby') }}" class="btn btn-outline-secondary">Скасувати</a>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-dark ms-auto"><i class="bi bi-house"></i> Меню</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

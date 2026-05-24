@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Головне меню{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col">
+    <h2><i class="bi bi-house-fill"></i> Головне меню</h2>
+    <p class="text-muted">Інформаційна система університету — база даних студентів, викладачів та навчальних дисциплін.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Таблиці -->
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-header bg-primary text-white"><i class="bi bi-table"></i> Таблиці (форми введення)</div>
+      <div class="list-group list-group-flush">
+        <a href="{{ url_for('osoby') }}" class="list-group-item list-group-item-action"><i class="bi bi-person-badge me-2"></i>Особи</a>
+        <a href="{{ url_for('fakultety') }}" class="list-group-item list-group-item-action"><i class="bi bi-building me-2"></i>Факультети</a>
+        <a href="{{ url_for('kafedry') }}" class="list-group-item list-group-item-action"><i class="bi bi-building-fill me-2"></i>Кафедри</a>
+        <a href="{{ url_for('grupy') }}" class="list-group-item list-group-item-action"><i class="bi bi-people-fill me-2"></i>Групи</a>
+        <a href="{{ url_for('dystsypliny') }}" class="list-group-item list-group-item-action"><i class="bi bi-book-fill me-2"></i>Дисципліни</a>
+        <a href="{{ url_for('vykladachi') }}" class="list-group-item list-group-item-action"><i class="bi bi-person-workspace me-2"></i>Викладачі</a>
+        <a href="{{ url_for('studenty') }}" class="list-group-item list-group-item-action"><i class="bi bi-backpack-fill me-2"></i>Студенти</a>
+        <a href="{{ url_for('zalikovi') }}" class="list-group-item list-group-item-action"><i class="bi bi-journal-bookmark-fill me-2"></i>Залікові книжки</a>
+        <a href="{{ url_for('vykladaye') }}" class="list-group-item list-group-item-action"><i class="bi bi-arrow-left-right me-2"></i>Викладає</a>
+        <a href="{{ url_for('otsinky') }}" class="list-group-item list-group-item-action"><i class="bi bi-star-fill me-2"></i>Оцінки</a>
+        <a href="{{ url_for('vkhodyt') }}" class="list-group-item list-group-item-action"><i class="bi bi-diagram-3-fill me-2"></i>Входить (навч. план)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Запити -->
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-header bg-success text-white"><i class="bi bi-search"></i> Запити</div>
+      <div class="list-group list-group-flush">
+        <a href="{{ url_for('q1') }}" class="list-group-item list-group-item-action">
+          <span class="badge bg-secondary me-1">Q1</span>Студенти з середньою оцінкою вище X</a>
+        <a href="{{ url_for('q2') }}" class="list-group-item list-group-item-action">
+          <span class="badge bg-secondary me-1">Q2</span>Викладачі дисципліни X для курсу Y</a>
+        <a href="{{ url_for('q3') }}" class="list-group-item list-group-item-action">
+          <span class="badge bg-secondary me-1">Q3</span>Дисципліни (>X кредитів) для студентів після року Y</a>
+        <a href="{{ url_for('q4') }}" class="list-group-item list-group-item-action">
+          <span class="badge bg-secondary me-1">Q4</span>Групи з середньою оцінкою з дисципліни X > Y</a>
+        <a href="{{ url_for('q5') }}" class="list-group-item list-group-item-action">
+          <span class="badge bg-secondary me-1">Q5</span>Викладачі факультету X із посадою Y</a>
+        <a href="{{ url_for('q6') }}" class="list-group-item list-group-item-action">
+          <span class="badge bg-warning text-dark me-1">Q6</span>Студенти з тими ж дисциплінами, що й студент X
+          <small class="d-block text-muted">Множинне порівняння</small></a>
+        <a href="{{ url_for('q7') }}" class="list-group-item list-group-item-action">
+          <span class="badge bg-warning text-dark me-1">Q7</span>Викладачі, що ведуть усі дисципліни групи X
+          <small class="d-block text-muted">Множинне порівняння</small></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Звіти -->
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-header bg-dark text-white"><i class="bi bi-bar-chart-fill"></i> Звіти</div>
+      <div class="list-group list-group-flush">
+        <a href="{{ url_for('r1') }}" class="list-group-item list-group-item-action">
+          <span class="badge bg-info text-dark me-1">R1</span>Академічна успішність по групах</a>
+        <a href="{{ url_for('r2') }}" class="list-group-item list-group-item-action">
+          <span class="badge bg-info text-dark me-1">R2</span>Навантаження викладачів</a>
+        <a href="{{ url_for('r3') }}" class="list-group-item list-group-item-action">
+          <span class="badge bg-info text-dark me-1">R3</span>Статистика факультетів</a>
+        <a href="{{ url_for('r4') }}" class="list-group-item list-group-item-action">
+          <span class="badge bg-info text-dark me-1">R4</span>Рейтинг студентів</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}R2 — Навантаження викладачів{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-bar-chart-fill"></i> R2 — Навантаження викладачів</h3>
+  <div>
+    <a href="{{ url_for('reports') }}" class="btn btn-outline-secondary">← Звіти</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-dark ms-2"><i class="bi bi-house"></i> Меню</a>
+  </div>
+</div>
+<p class="text-muted">Джерела: <strong>Викладач, Особа, Викладає</strong>.
+  Арифметичні вирази: COUNT(DISTINCT ...), множення кількостей, підзапит для підопічних.</p>
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+    <table class="table table-hover table-striped mb-0">
+      <thead>
+        <tr>
+          <th>ПІБ</th><th>Посада</th><th>Ступінь</th><th>Кафедра</th><th>Факультет</th>
+          <th>Дисциплін</th><th>Груп</th><th>Умовне навантаження*</th><th>Підопічних</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r['ПІБ'] }}</td>
+          <td>{{ r['посада'] or '—' }}</td>
+          <td>{{ r['ступінь'] or '—' }}</td>
+          <td>{{ r['назва_кафедри'] or '—' }}</td>
+          <td>{{ r['назва_факультету'] or '—' }}</td>
+          <td><span class="badge bg-primary">{{ r['кількість_дисциплін'] }}</span></td>
+          <td><span class="badge bg-secondary">{{ r['кількість_груп'] }}</span></td>
+          <td><strong>{{ r['умовне_навантаження'] }}</strong></td>
+          <td>{{ r['кількість_підопічних'] }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center text-muted">Немає даних</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+<p class="text-muted small mt-2">* Умовне навантаження = кількість_дисциплін × кількість_груп</p>
+{% endblock %}

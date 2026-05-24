@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Q7 — Викладачі всіх дисциплін групи X{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-search"></i> Q7 — Викладачі, що ведуть усі дисципліни групи X</h3>
+  <div>
+    <a href="{{ url_for('queries') }}" class="btn btn-outline-secondary">← Запити</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-dark ms-2"><i class="bi bi-house"></i> Меню</a>
+  </div>
+</div>
+<div class="alert alert-warning">
+  <i class="bi bi-info-circle"></i>
+  <strong>Множинне порівняння (реляційне ділення).</strong>
+  Знаходить викладачів, у яких є хоча б один запис у «Викладає» для <em>кожної</em> дисципліни,
+  що входить до навчального плану обраної групи. Використовує <code>NOT EXISTS … EXCEPT</code>.
+</div>
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form method="get" class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label">Група (X)</label>
+        <select name="x" class="form-select">
+          <option value="">— Оберіть групу —</option>
+          {% for g in gr_list %}
+          <option value="{{ g['шифр_групи'] }}" {{ 'selected' if x==g['шифр_групи'] }}>
+            {{ g['шифр_групи'] }}{% if g['назва'] %} — {{ g['назва'] }}{% endif %}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-success"><i class="bi bi-search"></i> Виконати</button>
+      </div>
+    </form>
+    <details class="mt-3">
+      <summary class="text-muted small">Показати SQL</summary>
+      <pre class="bg-light p-2 mt-1 small rounded">SELECT о."ПІБ", v."паспорт", v."посада", v."назва_кафедри"
+FROM "Викладач" v JOIN "Особа" о ON о."паспорт"=v."паспорт"
+WHERE NOT EXISTS (
+    SELECT вх."код_предмету" FROM "Входить" вх WHERE вх."шифр_групи"=X
+    EXCEPT
+    SELECT vd."код_предмету" FROM "Викладає" vd WHERE vd."паспорт"=v."паспорт"
+)</pre>
+    </details>
+  </div>
+</div>
+{% if rows is not none %}
+  <div class="card shadow-sm">
+    <div class="card-header">Результат: {{ rows|length }} викладачів</div>
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead><tr><th>ПІБ</th><th>Посада</th><th>Кафедра</th></tr></thead>
+        <tbody>
+          {% for r in rows %}
+          <tr>
+            <td>{{ r['ПІБ'] }}</td>
+            <td>{{ r['посада'] or '—' }}</td>
+            <td>{{ r['назва_кафедри'] or '—' }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="3" class="text-center text-muted">Немає результатів</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

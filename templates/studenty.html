@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Студенти{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-backpack-fill"></i> Студенти</h3>
+  <div>
+    <a href="{{ url_for('studenty_new') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Додати</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary ms-2"><i class="bi bi-house"></i> Меню</a>
+  </div>
+</div>
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover table-striped mb-0">
+      <thead><tr><th>ПІБ</th><th>Рік вступу</th><th>Група</th><th>Дії</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r['ПІБ'] }}</td>
+          <td>{{ r['рік_вступу'] or '—' }}</td>
+          <td>{{ r['шифр_групи'] or '—' }}</td>
+          <td>
+            <a href="{{ url_for('studenty_edit', pid=r['паспорт']) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+            <form method="post" action="{{ url_for('studenty_delete', pid=r['паспорт']) }}" class="d-inline"
+                  onsubmit="return confirm('Видалити студента?')">
+              <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted">Немає записів</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

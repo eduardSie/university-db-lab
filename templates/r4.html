@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}R4 — Рейтинг студентів{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-bar-chart-fill"></i> R4 — Рейтинг студентів</h3>
+  <div>
+    <a href="{{ url_for('reports') }}" class="btn btn-outline-secondary">← Звіти</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-dark ms-2"><i class="bi bi-house"></i> Меню</a>
+  </div>
+</div>
+<p class="text-muted">Джерела: <strong>Студент, Особа, Отримання_оцінки, Залікова_книжка</strong>.
+  Арифметичні вирази: ROUND(AVG), SUM, MAX–MIN (розкид), RANK() OVER (оконна функція).</p>
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+    <table class="table table-hover table-striped mb-0">
+      <thead>
+        <tr>
+          <th>#</th><th>ПІБ</th><th>Група</th><th>Рік вступу</th>
+          <th>Залікова книжка</th><th>Іспитів</th>
+          <th>Середній бал</th><th>Сума</th><th>Найвища</th><th>Найнижча</th><th>Розкид</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr {% if loop.index <= 3 %}class="table-warning"{% endif %}>
+          <td>
+            {% if r['рейтинг'] == 1 %}🥇
+            {% elif r['рейтинг'] == 2 %}🥈
+            {% elif r['рейтинг'] == 3 %}🥉
+            {% else %}{{ r['рейтинг'] }}{% endif %}
+          </td>
+          <td>{{ r['ПІБ'] }}</td>
+          <td>{{ r['шифр_групи'] or '—' }}</td>
+          <td>{{ r['рік_вступу'] or '—' }}</td>
+          <td><code>{{ r['серія_номер'] or '—' }}</code></td>
+          <td>{{ r['складено_іспитів'] }}</td>
+          <td>
+            {% if r['середній_бал'] %}
+              {% if r['середній_бал'] >= 90 %}
+                <span class="badge bg-success fs-6">{{ r['середній_бал'] }}</span>
+              {% elif r['середній_бал'] >= 75 %}
+                <span class="badge bg-primary fs-6">{{ r['середній_бал'] }}</span>
+              {% elif r['середній_бал'] >= 60 %}
+                <span class="badge bg-warning text-dark fs-6">{{ r['середній_бал'] }}</span>
+              {% else %}
+                <span class="badge bg-danger fs-6">{{ r['середній_бал'] }}</span>
+              {% endif %}
+            {% else %}—{% endif %}
+          </td>
+          <td>{{ r['сума_балів'] or '—' }}</td>
+          <td>{{ r['найвища_оцінка'] or '—' }}</td>
+          <td>{{ r['найнижча_оцінка'] or '—' }}</td>
+          <td>{{ r['розкид_оцінок'] or '—' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="11" class="text-center text-muted">Немає даних</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

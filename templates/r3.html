@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}R3 — Статистика факультетів{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-bar-chart-fill"></i> R3 — Статистика факультетів</h3>
+  <div>
+    <a href="{{ url_for('reports') }}" class="btn btn-outline-secondary">← Звіти</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-dark ms-2"><i class="bi bi-house"></i> Меню</a>
+  </div>
+</div>
+<p class="text-muted">Джерела: <strong>Факультет, Кафедра, Викладач, Студент</strong>.
+  Арифметичні вирази: COUNT(DISTINCT), ROUND(CAST/NULLIF) — відношення студентів до викладачів.</p>
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+    <table class="table table-hover table-striped mb-0">
+      <thead>
+        <tr>
+          <th>Факультет</th><th>Декан</th>
+          <th>Кафедр</th><th>Викладачів</th><th>Студентів</th><th>Студентів / викладача</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td><strong>{{ r['назва_факультету'] }}</strong></td>
+          <td>{{ r['декан'] or '—' }}</td>
+          <td>{{ r['кількість_кафедр'] }}</td>
+          <td>{{ r['кількість_викладачів'] }}</td>
+          <td>{{ r['кількість_студентів'] }}</td>
+          <td>
+            {% if r['студентів_на_викладача'] %}
+              <span class="badge bg-info text-dark">{{ r['студентів_на_викладача'] }}</span>
+            {% else %}—{% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted">Немає даних</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Q3 — Дисципліни для студентів після року Y{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-search"></i> Q3 — Дисципліни (&gt;X кредитів) для студентів, що вступили після року Y</h3>
+  <div>
+    <a href="{{ url_for('queries') }}" class="btn btn-outline-secondary">← Запити</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-dark ms-2"><i class="bi bi-house"></i> Меню</a>
+  </div>
+</div>
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form method="get" class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label">Мін. кредити (X)</label>
+        <input name="x" type="number" min="1" class="form-control"
+               value="{{ x }}" placeholder="напр. 3">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Рік вступу не раніше (Y)</label>
+        <input name="y" type="number" min="1990" max="2099" class="form-control"
+               value="{{ y }}" placeholder="напр. 2020">
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-success"><i class="bi bi-search"></i> Виконати</button>
+      </div>
+    </form>
+    <div class="mt-2 text-muted small">
+      <strong>SQL:</strong> SELECT DISTINCT d.*, COUNT(DISTINCT s."паспорт") FROM "Студент" s
+      JOIN "Входить" v ON v."шифр_групи"=s."шифр_групи" JOIN "Дисципліна" d ...
+      WHERE s."рік_вступу" &gt;= Y AND d."кредити" &gt; X GROUP BY d.*
+    </div>
+  </div>
+</div>
+{% if rows is not none %}
+  <div class="card shadow-sm">
+    <div class="card-header">Результат: {{ rows|length }} дисциплін</div>
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead><tr><th>Код</th><th>Назва</th><th>Кредити</th><th>Студентів</th></tr></thead>
+        <tbody>
+          {% for r in rows %}
+          <tr>
+            <td><code>{{ r['код_предмету'] }}</code></td>
+            <td>{{ r['назва'] }}</td>
+            <td><span class="badge bg-info text-dark">{{ r['кредити'] }}</span></td>
+            <td>{{ r['кількість_студентів'] }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="text-center text-muted">Немає результатів</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

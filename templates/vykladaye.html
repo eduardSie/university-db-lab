@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Викладає{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-arrow-left-right"></i> Призначення викладання</h3>
+  <div>
+    <a href="{{ url_for('vykladaye_new') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Додати</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary ms-2"><i class="bi bi-house"></i> Меню</a>
+  </div>
+</div>
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover table-striped mb-0">
+      <thead><tr><th>Викладач</th><th>Дисципліна</th><th>Група</th><th>Дії</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r['ПІБ'] }}</td>
+          <td>{{ r['назва'] }}</td>
+          <td>{{ r['шифр_групи'] }}</td>
+          <td>
+            <form method="post" action="{{ url_for('vykladaye_delete', key=r['паспорт']+'|'+r['код_предмету']+'|'+r['шифр_групи']) }}"
+                  class="d-inline" onsubmit="return confirm('Видалити запис?')">
+              <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted">Немає записів</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

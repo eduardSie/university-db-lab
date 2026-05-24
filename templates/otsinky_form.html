@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Редагування оцінки' if row else 'Нова оцінка' }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white"><i class="bi bi-star-fill"></i> {{ 'Редагування оцінки' if row else 'Нова оцінка' }}</div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Студент <span class="text-danger">*</span></label>
+            {% if not row %}
+            <select name="паспорт" class="form-select" required>
+              <option value="">— Оберіть студента —</option>
+              {% for s in st_list %}
+              <option value="{{ s['паспорт'] }}">{{ s['ПІБ'] }}</option>
+              {% endfor %}
+            </select>
+            {% else %}
+            <input class="form-control" value="{{ row['паспорт'] }}" disabled>
+            {% endif %}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Дисципліна <span class="text-danger">*</span></label>
+            {% if not row %}
+            <select name="код_предмету" class="form-select" required>
+              <option value="">— Оберіть дисципліну —</option>
+              {% for d in dys_list %}
+              <option value="{{ d['код_предмету'] }}">{{ d['назва'] }}</option>
+              {% endfor %}
+            </select>
+            {% else %}
+            <input class="form-control" value="{{ row['код_предмету'] }}" disabled>
+            {% endif %}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Дата <span class="text-danger">*</span></label>
+            {% if not row %}
+            <input name="дата" type="date" class="form-control" required>
+            {% else %}
+            <input class="form-control" value="{{ row['дата'] }}" disabled>
+            {% endif %}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Оцінка (0–100)</label>
+            <input name="оцінка" type="number" min="0" max="100" class="form-control"
+                   value="{{ row['оцінка'] if row and row['оцінка'] is not none else '' }}">
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success"><i class="bi bi-check-lg"></i> Зберегти</button>
+            <a href="{{ url_for('otsinky') }}" class="btn btn-outline-secondary">Скасувати</a>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-dark ms-auto"><i class="bi bi-house"></i> Меню</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Редагування викладача' if row else 'Новий викладач' }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white"><i class="bi bi-person-workspace"></i> {{ 'Редагування викладача' if row else 'Новий викладач' }}</div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Особа <span class="text-danger">*</span></label>
+            {% if not row %}
+            <select name="паспорт" class="form-select" required>
+              <option value="">— Оберіть особу —</option>
+              {% for o in osoby_list %}
+              <option value="{{ o['паспорт'] }}">{{ o['ПІБ'] }} ({{ o['паспорт'] }})</option>
+              {% endfor %}
+            </select>
+            {% else %}
+            <input class="form-control" value="{{ osoby_row['ПІБ'] if osoby_row else row['паспорт'] }}" disabled>
+            {% endif %}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Науковий ступінь</label>
+            <input name="ступінь" class="form-control" maxlength="50"
+                   value="{{ row['ступінь'] if row and row['ступінь'] else '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Посада</label>
+            <input name="посада" class="form-control" maxlength="50"
+                   value="{{ row['посада'] if row and row['посада'] else '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Кафедра</label>
+            <select name="назва_кафедри" class="form-select" id="selKafedra" onchange="syncFakultet()">
+              <option value="">— Не вказано —</option>
+              {% for k in kafedry_list %}
+              <option value="{{ k['назва_кафедри'] }}"
+                      data-fak="{{ k['назва_факультету'] }}"
+                      {{ 'selected' if row and row['назва_кафедри']==k['назва_кафедри'] and row['назва_факультету']==k['назва_факультету'] }}>
+                {{ k['назва_кафедри'] }} ({{ k['назва_факультету'] }})
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Факультет</label>
+            <input name="назва_факультету" id="inpFak" class="form-control" maxlength="100"
+                   value="{{ row['назва_факультету'] if row and row['назва_факультету'] else '' }}">
+            <div class="form-text">Заповнюється автоматично при виборі кафедри</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Наставник</label>
+            <select name="наставник_паспорт" class="form-select">
+              <option value="">— Немає —</option>
+              {% for v in vykladachi_list %}
+              <option value="{{ v['паспорт'] }}"
+                {{ 'selected' if row and row['наставник_паспорт']==v['паспорт'] }}>
+                {{ v['ПІБ'] }} ({{ v['паспорт'] }})
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success"><i class="bi bi-check-lg"></i> Зберегти</button>
+            <a href="{{ url_for('vykladachi') }}" class="btn btn-outline-secondary">Скасувати</a>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-dark ms-auto"><i class="bi bi-house"></i> Меню</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function syncFakultet() {
+  const sel = document.getElementById('selKafedra');
+  const opt = sel.options[sel.selectedIndex];
+  document.getElementById('inpFak').value = opt.dataset.fak || '';
+}
+</script>
+{% endblock %}

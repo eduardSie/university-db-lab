@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Факультети{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-building"></i> Факультети</h3>
+  <div>
+    <a href="{{ url_for('fakultety_new') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Додати</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary ms-2"><i class="bi bi-house"></i> Меню</a>
+  </div>
+</div>
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover table-striped mb-0">
+      <thead><tr><th>Назва факультету</th><th>Декан</th><th>Дії</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r['назва_факультету'] }}</td>
+          <td>{{ r['декан'] or '—' }}</td>
+          <td>
+            <a href="{{ url_for('fakultety_edit', name=r['назва_факультету']) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+            <form method="post" action="{{ url_for('fakultety_delete', name=r['назва_факультету']) }}" class="d-inline"
+                  onsubmit="return confirm('Видалити факультет?')">
+              <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-center text-muted">Немає записів</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

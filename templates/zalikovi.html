@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Залікові книжки{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-journal-bookmark-fill"></i> Залікові книжки</h3>
+  <div>
+    <a href="{{ url_for('zalikovi_new') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Додати</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary ms-2"><i class="bi bi-house"></i> Меню</a>
+  </div>
+</div>
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover table-striped mb-0">
+      <thead><tr><th>Серія/Номер</th><th>Дата видачі</th><th>Студент</th><th>Дії</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td><code>{{ r['серія_номер'] }}</code></td>
+          <td>{{ r['дата_видачі'] or '—' }}</td>
+          <td>{{ r['ПІБ'] }}</td>
+          <td>
+            <a href="{{ url_for('zalikovi_edit', sid=r['серія_номер']) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+            <form method="post" action="{{ url_for('zalikovi_delete', sid=r['серія_номер']) }}" class="d-inline"
+                  onsubmit="return confirm('Видалити залікову книжку?')">
+              <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted">Немає записів</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

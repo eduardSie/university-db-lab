@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Редагування дисципліни' if row else 'Нова дисципліна' }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white"><i class="bi bi-book-fill"></i> {{ 'Редагування дисципліни' if row else 'Нова дисципліна' }}</div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Код предмету <span class="text-danger">*</span></label>
+            {% if not row %}
+            <input name="код_предмету" class="form-control" required maxlength="20">
+            {% else %}
+            <input class="form-control" value="{{ row['код_предмету'] }}" disabled>
+            {% endif %}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Назва <span class="text-danger">*</span></label>
+            <input name="назва" class="form-control" required maxlength="150"
+                   value="{{ row['назва'] if row else '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Кредити</label>
+            <input name="кредити" type="number" min="1" class="form-control"
+                   value="{{ row['кредити'] if row and row['кредити'] else '' }}">
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success"><i class="bi bi-check-lg"></i> Зберегти</button>
+            <a href="{{ url_for('dystsypliny') }}" class="btn btn-outline-secondary">Скасувати</a>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-dark ms-auto"><i class="bi bi-house"></i> Меню</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

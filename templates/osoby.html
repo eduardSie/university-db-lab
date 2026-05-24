@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Особи{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-person-badge"></i> Особи</h3>
+  <div>
+    <a href="{{ url_for('osoby_new') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Додати</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary ms-2"><i class="bi bi-house"></i> Меню</a>
+  </div>
+</div>
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover table-striped mb-0">
+      <thead><tr><th>Паспорт</th><th>ПІБ</th><th>Дата народж.</th><th>Email</th><th>Дії</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td><code>{{ r['паспорт'] }}</code></td>
+          <td>{{ r['ПІБ'] }}</td>
+          <td>{{ r['дата_народження'] or '—' }}</td>
+          <td>{{ r['email'] or '—' }}</td>
+          <td>
+            <a href="{{ url_for('osoby_edit', pid=r['паспорт']) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+            <form method="post" action="{{ url_for('osoby_delete', pid=r['паспорт']) }}" class="d-inline"
+                  onsubmit="return confirm('Видалити особу {{ r['ПІБ'] }}?')">
+              <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted">Немає записів</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
