@@ -11,8 +11,7 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-secret")
 DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://postgres:password@localhost/university")
 
 
-# ─── DB helpers ──────────────────────────────────────────────────────────────
-
+# DB helpers 
 def get_db():
     if "db" not in g:
         g.db = psycopg2.connect(DATABASE_URL)
@@ -42,18 +41,16 @@ def exe(sql, args=()):
     conn.commit()
 
 
-# ─── Main menu ───────────────────────────────────────────────────────────────
+# Main menu 
 
 @app.route("/")
 def index():
     return render_template("index.html")
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 #  FORMS — CRUD for every table
-# ═══════════════════════════════════════════════════════════════════════════════
 
-# ── Особа ────────────────────────────────────────────────────────────────────
+# Особа 
 
 @app.route("/osoby")
 def osoby():
@@ -104,7 +101,7 @@ def osoby_delete(pid):
     return redirect(url_for("osoby"))
 
 
-# ── Факультет ─────────────────────────────────────────────────────────────────
+# Факультет
 
 @app.route("/fakultety")
 def fakultety():
@@ -152,7 +149,7 @@ def fakultety_delete(name):
     return redirect(url_for("fakultety"))
 
 
-# ── Кафедра ───────────────────────────────────────────────────────────────────
+# Кафедра 
 
 @app.route("/kafedry")
 def kafedry():
@@ -208,7 +205,7 @@ def kafedry_delete(key):
     return redirect(url_for("kafedry"))
 
 
-# ── Група ─────────────────────────────────────────────────────────────────────
+# Група 
 
 @app.route("/grupy")
 def grupy():
@@ -257,7 +254,7 @@ def grupy_delete(gid):
     return redirect(url_for("grupy"))
 
 
-# ── Дисципліна ────────────────────────────────────────────────────────────────
+# Дисципліна
 
 @app.route("/dystsypliny")
 def dystsypliny():
@@ -306,7 +303,7 @@ def dystsypliny_delete(did):
     return redirect(url_for("dystsypliny"))
 
 
-# ── Викладач ─────────────────────────────────────────────────────────────────
+# Викладач
 
 @app.route("/vykladachi")
 def vykladachi():
@@ -386,7 +383,7 @@ def vykladachi_delete(pid):
     return redirect(url_for("vykladachi"))
 
 
-# ── Студент ───────────────────────────────────────────────────────────────────
+# Студент
 
 @app.route("/studenty")
 def studenty():
@@ -450,7 +447,7 @@ def studenty_delete(pid):
     return redirect(url_for("studenty"))
 
 
-# ── Залікова книжка ───────────────────────────────────────────────────────────
+# Залікова книжка
 
 @app.route("/zalikovi")
 def zalikovi():
@@ -513,7 +510,7 @@ def zalikovi_delete(sid):
     return redirect(url_for("zalikovi"))
 
 
-# ── Викладає ──────────────────────────────────────────────────────────────────
+# Викладає
 
 @app.route("/vykladaye")
 def vykladaye():
@@ -558,7 +555,7 @@ def vykladaye_delete(key):
     return redirect(url_for("vykladaye"))
 
 
-# ── Отримання оцінки ──────────────────────────────────────────────────────────
+# Отримання оцінки
 
 @app.route("/otsinky")
 def otsinky():
@@ -622,9 +619,9 @@ def otsinky_delete(key):
     return redirect(url_for("otsinky"))
 
 
-# ── Входить ───────────────────────────────────────────────────────────────────
+# Входить
 
-@app.route("/vkhodyт")
+@app.route("/vkhodyt")
 def vkhodyt():
     rows = qry('''
         SELECT v."шифр_групи", v."код_предмету", d."назва" AS "назва_дисципліни"
@@ -635,7 +632,7 @@ def vkhodyt():
     return render_template("vkhodyt.html", rows=rows)
 
 
-@app.route("/vkhodyт/new", methods=["GET", "POST"])
+@app.route("/vkhodyt/new", methods=["GET", "POST"])
 def vkhodyt_new():
     gr_list = qry('SELECT "шифр_групи","назва" FROM "Група" ORDER BY 1')
     dys_list = qry('SELECT "код_предмету","назва" FROM "Дисципліна" ORDER BY "назва"')
@@ -651,7 +648,7 @@ def vkhodyt_new():
     return render_template("vkhodyt_form.html", row=None, gr_list=gr_list, dys_list=dys_list)
 
 
-@app.route("/vkhodyт/<path:key>/delete", methods=["POST"])
+@app.route("/vkhodyt/<path:key>/delete", methods=["POST"])
 def vkhodyt_delete(key):
     gid, kod = key.split("|")
     try:
@@ -663,9 +660,7 @@ def vkhodyt_delete(key):
     return redirect(url_for("vkhodyt"))
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 #  QUERIES
-# ═══════════════════════════════════════════════════════════════════════════════
 
 @app.route("/queries")
 def queries():
@@ -776,7 +771,7 @@ def q5():
     return render_template("q5.html", rows=rows, x=x, y=y, fak_list=fak_list)
 
 
-# ── Запити з множинними порівняннями ─────────────────────────────────────────
+# Запити з множинними порівняннями
 
 @app.route("/queries/q6")
 def q6():
@@ -844,109 +839,7 @@ def q7():
     return render_template("q7.html", rows=rows, x=x, gr_list=gr_list)
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
-#  REPORTS
-# ═══════════════════════════════════════════════════════════════════════════════
 
-@app.route("/reports")
-def reports():
-    return render_template("reports.html")
-
-
-@app.route("/reports/r1")
-def r1():
-    """Академічна успішність по групах"""
-    rows = qry('''
-        SELECT g."шифр_групи", g."назва", g."курс",
-               COUNT(DISTINCT s."паспорт")     AS "кількість_студентів",
-               COUNT(oo."оцінка")              AS "всього_оцінок",
-               ROUND(AVG(oo."оцінка"), 2)      AS "середня_оцінка",
-               MIN(oo."оцінка")                AS "мінімальна",
-               MAX(oo."оцінка")                AS "максимальна",
-               SUM(CASE WHEN oo."оцінка" >= 90 THEN 1 ELSE 0 END) AS "відмінники",
-               SUM(CASE WHEN oo."оцінка" >= 75 AND oo."оцінка" < 90 THEN 1 ELSE 0 END) AS "добре",
-               SUM(CASE WHEN oo."оцінка" >= 60 AND oo."оцінка" < 75 THEN 1 ELSE 0 END) AS "задовільно",
-               SUM(CASE WHEN oo."оцінка" < 60 THEN 1 ELSE 0 END)  AS "незадовільно"
-        FROM "Група" g
-        LEFT JOIN "Студент" s ON s."шифр_групи" = g."шифр_групи"
-        LEFT JOIN "Отримання_оцінки" oo ON oo."паспорт" = s."паспорт"
-        GROUP BY g."шифр_групи", g."назва", g."курс"
-        ORDER BY g."курс", g."шифр_групи"
-    ''')
-    return render_template("r1.html", rows=rows)
-
-
-@app.route("/reports/r2")
-def r2():
-    """Навантаження викладачів"""
-    rows = qry('''
-        SELECT o."ПІБ", v."посада", v."ступінь",
-               v."назва_кафедри", v."назва_факультету",
-               COUNT(DISTINCT vd."код_предмету")  AS "кількість_дисциплін",
-               COUNT(DISTINCT vd."шифр_групи")    AS "кількість_груп",
-               COUNT(DISTINCT vd."код_предмету") * COUNT(DISTINCT vd."шифр_групи") AS "умовне_навантаження",
-               (SELECT COUNT(*) FROM "Викладач" m WHERE m."наставник_паспорт"=v."паспорт") AS "кількість_підопічних"
-        FROM "Викладач" v
-        JOIN "Особа" o ON o."паспорт" = v."паспорт"
-        LEFT JOIN "Викладає" vd ON vd."паспорт" = v."паспорт"
-        GROUP BY o."ПІБ", v."паспорт", v."посада", v."ступінь",
-                 v."назва_кафедри", v."назва_факультету"
-        ORDER BY "кількість_дисциплін" DESC, o."ПІБ"
-    ''')
-    return render_template("r2.html", rows=rows)
-
-
-@app.route("/reports/r3")
-def r3():
-    """Статистика факультетів"""
-    rows = qry('''
-        SELECT f."назва_факультету", f."декан",
-               COUNT(DISTINCT k."назва_кафедри")  AS "кількість_кафедр",
-               COUNT(DISTINCT v."паспорт")         AS "кількість_викладачів",
-               COUNT(DISTINCT s."паспорт")         AS "кількість_студентів",
-               ROUND(
-                   CAST(COUNT(DISTINCT s."паспорт") AS NUMERIC) /
-                   NULLIF(COUNT(DISTINCT v."паспорт"), 0), 2
-               ) AS "студентів_на_викладача"
-        FROM "Факультет" f
-        LEFT JOIN "Кафедра" k ON k."назва_факультету" = f."назва_факультету"
-        LEFT JOIN "Викладач" v ON v."назва_факультету" = f."назва_факультету"
-        LEFT JOIN "Група" g ON TRUE
-        LEFT JOIN "Студент" s ON s."шифр_групи" = g."шифр_групи"
-            AND EXISTS (
-                SELECT 1 FROM "Викладає" vd2
-                WHERE vd2."шифр_групи" = g."шифр_групи"
-                  AND vd2."паспорт" IN (
-                      SELECT "паспорт" FROM "Викладач" WHERE "назва_факультету"=f."назва_факультету"
-                  )
-            )
-        GROUP BY f."назва_факультету", f."декан"
-        ORDER BY f."назва_факультету"
-    ''')
-    return render_template("r3.html", rows=rows)
-
-
-@app.route("/reports/r4")
-def r4():
-    """Рейтинг студентів з детальними оцінками"""
-    rows = qry('''
-        SELECT o."ПІБ", s."шифр_групи", s."рік_вступу",
-               z."серія_номер",
-               COUNT(oo."оцінка")               AS "складено_іспитів",
-               ROUND(AVG(oo."оцінка"), 2)        AS "середній_бал",
-               SUM(oo."оцінка")                  AS "сума_балів",
-               MAX(oo."оцінка")                  AS "найвища_оцінка",
-               MIN(oo."оцінка")                  AS "найнижча_оцінка",
-               MAX(oo."оцінка") - MIN(oo."оцінка") AS "розкид_оцінок",
-               RANK() OVER (ORDER BY AVG(oo."оцінка") DESC NULLS LAST) AS "рейтинг"
-        FROM "Студент" s
-        JOIN "Особа" o ON o."паспорт" = s."паспорт"
-        LEFT JOIN "Отримання_оцінки" oo ON oo."паспорт" = s."паспорт"
-        LEFT JOIN "Залікова_книжка" z ON z."паспорт_студента" = s."паспорт"
-        GROUP BY o."ПІБ", s."паспорт", s."шифр_групи", s."рік_вступу", z."серія_номер"
-        ORDER BY "рейтинг"
-    ''')
-    return render_template("r4.html", rows=rows)
 
 
 if __name__ == "__main__":
